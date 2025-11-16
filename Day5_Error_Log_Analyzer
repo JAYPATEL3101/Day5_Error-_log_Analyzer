@@ -1,0 +1,70 @@
+def read_log_file(filename):
+    """reads the log file safety using exception handling."""
+    try:
+        with open(filename, "r") as file:
+            lines = file.readlines()
+            return lines
+    except FileNotFounderror:
+        print("The Log File was not found.")
+        return None
+    except PermissionErroe:
+        print("You do not have permission to read the log file.")
+        return None
+    except exception as e:
+        print(f"An unexpected error occurred: {e}")
+        return None
+    
+def analyze_logs(lines):
+    """Analyzes the log lines and counts occurrences of different errors.."""
+    error_summary = {
+        "Error": 0,
+        "Warning": 0,
+        "Critical": 0,
+        "Info": 0
+        
+    }
+    
+    for line in lines:
+        if "ERROR" in line:
+            error_summary["Error"] += 1
+        elif "WARNING" in line:
+            error_summary["Warning"] += 1
+        elif "CRITICAL" in line:
+            error_summary["Critical"] += 1
+        elif "INFO" in line:
+            error_summary["Info"] += 1
+    return error_summary
+    
+    def save_report(report, output_file="error_report.txt"):
+        """saves the error report to a file."""
+    try:
+        with open(output_file, "w") as file:
+            for error_type, count in report.items():
+                file.write(" ==== Error Log Report ====\n")
+                for key, value in report.items():
+                    file.write(f"{key}: {value}\n")
+        print(f"E report saved to {output_file}")
+    except Exception as e:
+        print(f"Failed to save the report: {e}")
+        
+def main():
+    print("Error LOg Analyzer")
+    print("===============")
+    
+    filename = input("Enter the log file name: ")
+    
+    
+    #step 1: read the log file
+    lines = read_log_file(filename)
+    if lines is None:
+        return # Exit if file could not be read
+    # Step 2: Analyze the log lines
+    report = analyze_logs(lines)
+    # Step 3: Display the report
+    print("\nError Log Summary:")
+    for error_type, count in report.items():
+        print(f"{error_type}: {count}")     
+    # Step 4: Save the report to a file
+    save_report(report)
+if __name__ == "__main__":  
+    main()    
